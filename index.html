@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PersonaLab : Tester une publicité sur des clients virtuels</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Police Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons pour une iconographie moderne -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Styles complémentaires subtils pour les transitions et animations */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .step-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(124, 58, 237, 0.15);
+        }
+        @keyframes pulseFlow {
+            0%, 100% { opacity: 0.4; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(3px); }
+        }
+        .flow-arrow {
+            animation: pulseFlow 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- Barre de navigation collante -->
+    <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-700 flex items-center justify-center text-white shadow-md shadow-brand-600/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight text-slate-900">Persona<span class="text-brand-600">Lab</span></span>
+                        <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-brand-100 text-brand-700">Agent IA + RAG</span>
+                    </div>
+                </a>
+
+                <!-- Liens de navigation Desktop -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#vision" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 transition-colors">1-3. Concept & IA</a>
+                    <a href="#architecture" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 transition-colors">4-5. Données & Flux</a>
+                    <a href="#cas-concret" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 transition-colors">6. Cas & Simulateur</a>
+                    <a href="#ethique" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 transition-colors">7. Contraintes & Éthique</a>
+                </nav>
+
+                <!-- Bouton CTA rapide -->
+                <div class="flex items-center gap-2">
+                    <a href="#simulateur" class="inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-sm shadow-brand-600/25 transition-all">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Tester le Lab</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Navigation mobile horizontale défilable -->
+        <div class="md:hidden border-t border-slate-100 bg-white/95 px-4 py-2 flex gap-2 overflow-x-auto no-scrollbar text-xs font-medium">
+            <a href="#vision" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-brand-100 hover:text-brand-700">1-3. Concept</a>
+            <a href="#architecture" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-brand-100 hover:text-brand-700">4-5. Architecture</a>
+            <a href="#cas-concret" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-brand-100 hover:text-brand-700">6. Cas Jasmin Care</a>
+            <a href="#simulateur" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-brand-100 text-brand-700">Simulateur</a>
+            <a href="#ethique" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-brand-100 hover:text-brand-700">7. Éthique</a>
+        </div>
+    </header>
+
+    <!-- Section Hero (Bannière inspirée de l'en-tête violet du document) -->
+    <section class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative rounded-3xl bg-gradient-to-br from-brand-600 via-brand-700 to-indigo-900 p-8 sm:p-12 lg:p-16 text-white shadow-2xl shadow-brand-900/20 overflow-hidden">
+                <!-- Motifs décoratifs d'arrière-plan -->
+                <div class="absolute top-0 right-0 -mt-16 -mr-16 w-80 h-80 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-72 h-72 rounded-full bg-brand-400/20 blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-4xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-brand-100 text-xs sm:text-sm font-medium mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Application de Marketing Digital : Combinaison Agent IA + RAG
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-6">
+                        PersonaLab : tester une publicité sur des clients virtuels avant de la lancer
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-brand-100 max-w-2xl leading-relaxed mb-8">
+                        Évitez de gaspiller votre budget publicitaire. PersonaLab exploite les vraies données clients de votre entreprise pour générer des personas fidèles, simuler leurs réactions et optimiser vos messages avant diffusion.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#simulateur" class="inline-flex items-center gap-2 bg-white text-brand-700 hover:bg-brand-50 font-bold px-6 py-3.5 rounded-2xl shadow-lg transition-all">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            <span>Tester la démo interactive</span>
+                        </a>
+                        <a href="#vision" class="inline-flex items-center gap-2 bg-brand-800/60 hover:bg-brand-800/80 text-white border border-white/20 font-semibold px-6 py-3.5 rounded-2xl transition-all">
+                            <span>Explorer le concept (Étapes 1 à 7)</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1 : ÉTAPES 1 À 3 (DU PROBLÈME À L'APPROCHE IA) -->
+    <section id="vision" class="py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+            <!-- ÉTAPE 1 : Du problème à l'idée -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold uppercase tracking-wider">Étape 1</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Du problème à l'idée</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Problème -->
+                    <div class="step-card bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+                            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg mb-2">Problème</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Les petites marques lancent des publicités sans les avoir testées. Un test réel coûte cher et un mauvais message fait perdre du budget publicitaire.
+                        </p>
+                    </div>
+
+                    <!-- Cible -->
+                    <div class="step-card bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                            <i data-lucide="target" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg mb-2">Cible</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Les <strong>PME</strong>, les <strong>startups</strong> et les <strong>agences</strong> disposant d'un budget publicitaire limité qui doivent maximiser chaque euro investi.
+                        </p>
+                    </div>
+
+                    <!-- Solution -->
+                    <div class="step-card bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                            <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg mb-2">Solution</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            L'utilisateur envoie sa publicité. L'application retrouve les vraies données clients, crée <strong>3 personas</strong>, simule leurs réactions et propose <strong>2 versions améliorées</strong> du message. Un humain valide.
+                        </p>
+                    </div>
+
+                    <!-- Nom -->
+                    <div class="step-card bg-brand-50/70 p-6 rounded-2xl border border-brand-200 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center mb-4">
+                            <i data-lucide="tag" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-brand-900 text-lg mb-2">Nom : PersonaLab</h3>
+                        <div class="space-y-2 text-sm text-brand-900/90">
+                            <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg border border-brand-100">
+                                <span class="font-bold text-brand-600">Persona</span>
+                                <span class="text-slate-500">= client type</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg border border-brand-100">
+                                <span class="font-bold text-brand-600">+ Lab</span>
+                                <span class="text-slate-500">= laboratoire de test</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ÉTAPE 2 : Fonctionnalités et originalité -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold uppercase tracking-wider">Étape 2</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Fonctionnalités et originalité</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                    <!-- Fonctionnalité 1 -->
+                    <div class="step-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-8 h-8 rounded-full bg-brand-100 text-brand-700 font-bold text-sm flex items-center justify-center">1</span>
+                                <i data-lucide="users" class="w-5 h-5 text-brand-600"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-lg mb-2">Personas basés sur de vraies données</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Crée <strong>3 profils clients</strong> réalistes à partir des avis, enquêtes et statistiques propres à l'entreprise.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Fonctionnalité 2 -->
+                    <div class="step-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-8 h-8 rounded-full bg-brand-100 text-brand-700 font-bold text-sm flex items-center justify-center">2</span>
+                                <i data-lucide="message-square-quote" class="w-5 h-5 text-brand-600"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-lg mb-2">Simulation de réactions</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Chaque persona commente la publicité en détail : <strong>ce qui l'attire</strong>, <strong>ce qui le freine</strong>, et son <strong>intention d'achat probable</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Fonctionnalité 3 -->
+                    <div class="step-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-8 h-8 rounded-full bg-brand-100 text-brand-700 font-bold text-sm flex items-center justify-center">3</span>
+                                <i data-lucide="wand-2" class="w-5 h-5 text-brand-600"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-lg mb-2">Versions améliorées</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Propose automatiquement <strong>2 variantes du message</strong> publicitaire conçues pour corriger directement les freins identifiés.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Encart Originalité -->
+                <div class="bg-gradient-to-r from-brand-600 to-brand-700 rounded-2xl p-6 sm:p-8 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center gap-6">
+                    <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+                        <i data-lucide="fingerprint" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-1">Originalité : Ancrage dans le réel vs IA générique</h3>
+                        <p class="text-brand-100 text-sm sm:text-base leading-relaxed">
+                            Contrairement à ChatGPT standard qui imagine des réactions génériques de clients qui n'existent pas, <strong class="text-white">PersonaLab s'appuie sur les vraies données de l'entreprise et cite explicitement les avis clients sur lesquels chaque réaction est basée.</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ÉTAPE 3 : Choix et justification de l'approche IA -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold uppercase tracking-wider">Étape 3</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Choix et justification de l'approche IA</h2>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-brand-50 border-b border-brand-100 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="cpu" class="w-5 h-5 text-brand-600"></i>
+                            <span class="font-bold text-brand-900">Architecture retenue : Combinaison Agent IA + RAG</span>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-600 text-white">Équilibre optimal coût / précision</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+                        <!-- Pourquoi -->
+                        <div class="p-6">
+                            <div class="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg text-xs font-bold mb-3">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                Pourquoi ce choix ?
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Le <strong>RAG</strong> retrouve d'abord les vrais avis et données clients, puis l'<strong>Agent IA</strong> enchaîne intelligemment les tâches : créer les personas, simuler les réactions et réécrire le message.
+                            </p>
+                        </div>
+
+                        <!-- Pourquoi pas plus simple -->
+                        <div class="p-6">
+                            <div class="inline-flex items-center gap-1.5 text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg text-xs font-bold mb-3">
+                                <i data-lucide="x-circle" class="w-4 h-4"></i>
+                                Pourquoi pas plus simple ?
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Une <strong>IA seule</strong> invente les clients et leurs réactions (hallucinations) ; un <strong>RAG seul</strong> retrouve des documents mais ne sait ni simuler ni réécrire.
+                            </p>
+                        </div>
+
+                        <!-- Pourquoi pas plus compliqué -->
+                        <div class="p-6">
+                            <div class="inline-flex items-center gap-1.5 text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg text-xs font-bold mb-3">
+                                <i data-lucide="scale" class="w-4 h-4"></i>
+                                Pourquoi pas plus compliqué ?
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Un <strong>seul agent</strong> suffit pour enchaîner ces tâches séquentielles. Une architecture <em>multi-agents</em> coûterait plus cher en tokens et latence sans rien apporter.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 2 : ÉTAPES 4 & 5 (DONNÉES, OUTILS & SCHÉMA DE FONCTIONNEMENT) -->
+    <section id="architecture" class="py-12 sm:py-16 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+            <!-- ÉTAPE 4 : Données, connaissances et outils -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold uppercase tracking-wider">Étape 4</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Données, connaissances et outils</h2>
+                </div>
+
+                <!-- Tableau fidèle au PDF -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm mb-6">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-brand-600 text-white text-sm">
+                                <th class="py-3.5 px-5 font-semibold">Donnée</th>
+                                <th class="py-3.5 px-5 font-semibold">Source</th>
+                                <th class="py-3.5 px-5 font-semibold">Utilité</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm bg-white">
+                            <tr class="hover:bg-brand-50/40 transition-colors">
+                                <td class="py-3.5 px-5 font-semibold text-slate-900">Avis et commentaires clients</td>
+                                <td class="py-3.5 px-5 text-slate-600">Site de la marque, Google Maps, enquêtes</td>
+                                <td class="py-3.5 px-5 text-slate-700">Construire des personas réalistes</td>
+                            </tr>
+                            <tr class="bg-slate-50/60 hover:bg-brand-50/40 transition-colors">
+                                <td class="py-3.5 px-5 font-semibold text-slate-900">Statistiques d'audience (âge, ville, intérêts)</td>
+                                <td class="py-3.5 px-5 text-slate-600">Export Instagram / Facebook</td>
+                                <td class="py-3.5 px-5 text-slate-700">Calibrer la répartition des personas</td>
+                            </tr>
+                            <tr class="hover:bg-brand-50/40 transition-colors">
+                                <td class="py-3.5 px-5 font-semibold text-slate-900">Anciennes campagnes et résultats</td>
+                                <td class="py-3.5 px-5 text-slate-600">Export du gestionnaire de publicités</td>
+                                <td class="py-3.5 px-5 text-slate-700">Comparer avec ce qui a déjà marché</td>
+                            </tr>
+                            <tr class="bg-slate-50/60 hover:bg-brand-50/40 transition-colors">
+                                <td class="py-3.5 px-5 font-semibold text-slate-900">Publicité à tester (texte, visuel)</td>
+                                <td class="py-3.5 px-5 text-slate-600">Utilisateur</td>
+                                <td class="py-3.5 px-5 text-slate-700">Point de départ de la simulation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Stack technique (Modèle IA & Outils externes) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base mb-1">Modèle IA</h3>
+                            <p class="text-sm text-slate-600">Un modèle de langage (LLM) performant comme <strong>Claude</strong>, utilisé via son <strong>API</strong> (et non l'interface de chat grand public) pour garantir l'automatisation.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="database" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base mb-1">Outils externes</h3>
+                            <p class="text-sm text-slate-600"><strong>Base de données vectorielle</strong> (pour la recherche sémantique RAG), <strong>Google Sheets</strong> (centralisation des avis et statistiques), et <strong>interface web simple</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ÉTAPE 5 : Schéma de fonctionnement -->
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold uppercase tracking-wider">Étape 5</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Schéma de fonctionnement</h2>
+                </div>
+                <p class="text-sm text-slate-500 mb-8">Cliquez sur une brique du pipeline pour inspecter le traitement technique effectué à chaque étape.</p>
+
+                <!-- Pipeline vertical interactif reproduisant fidèlement le schéma du PDF -->
+                <div class="max-w-3xl mx-auto space-y-2">
+                    <!-- Bloc 1 : ENTRÉES -->
+                    <button type="button" onclick="selectPipelineStep(0)" class="pipeline-node w-full text-left rounded-xl border-2 border-brand-600 bg-brand-50/50 p-4 transition-all hover:shadow-md focus:outline-none">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+                            <span class="sm:w-52 shrink-0 font-extrabold text-xs sm:text-sm tracking-wide text-brand-700 uppercase">1. ENTRÉES</span>
+                            <span class="text-sm sm:text-base font-medium text-slate-800">Publicité à tester + données clients de la marque</span>
+                        </div>
+                    </button>
+
+                    <div class="flex justify-center text-brand-500 flow-arrow">
+                        <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                    </div>
+
+                    <!-- Bloc 2 : MODULE DE RECHERCHE (RAG) -->
+                    <button type="button" onclick="selectPipelineStep(1)" class="pipeline-node w-full text-left rounded-xl border-2 border-brand-200 bg-white p-4 transition-all hover:border-brand-500 hover:shadow-md focus:outline-none">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+                            <span class="sm:w-52 shrink-0 font-extrabold text-xs sm:text-sm tracking-wide text-brand-700 uppercase">2. MODULE DE RECHERCHE (RAG)</span>
+                            <span class="text-sm sm:text-base font-medium text-slate-800">Retrouve dans la base les avis et données qui correspondent au produit</span>
+                        </div>
+                    </button>
+
+                    <div class="flex justify-center text-brand-500 flow-arrow">
+                        <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                    </div>
+
+                    <!-- Bloc 3 : AGENT IA (LLM) -->
+                    <button type="button" onclick="selectPipelineStep(2)" class="pipeline-node w-full text-left rounded-xl border-2 border-brand-200 bg-white p-4 transition-all hover:border-brand-500 hover:shadow-md focus:outline-none">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+                            <span class="sm:w-52 shrink-0 font-extrabold text-xs sm:text-sm tracking-wide text-brand-700 uppercase">3. AGENT IA (LLM)</span>
+                            <span class="text-sm sm:text-base font-medium text-slate-800">Crée 3 personas ; simule leurs réactions ; propose 2 versions améliorées</span>
+                        </div>
+                    </button>
+
+                    <div class="flex justify-center text-brand-500 flow-arrow">
+                        <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                    </div>
+
+                    <!-- Bloc 4 : VALIDATION HUMAINE -->
+                    <button type="button" onclick="selectPipelineStep(3)" class="pipeline-node w-full text-left rounded-xl border-2 border-brand-200 bg-white p-4 transition-all hover:border-brand-500 hover:shadow-md focus:outline-none">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+                            <span class="sm:w-52 shrink-0 font-extrabold text-xs sm:text-sm tracking-wide text-brand-700 uppercase">4. VALIDATION HUMAINE</span>
+                            <span class="text-sm sm:text-base font-medium text-slate-800">L'utilisateur lit, modifie et choisit la version à tester</span>
+                        </div>
+                    </button>
+
+                    <div class="flex justify-center text-brand-500 flow-arrow">
+                        <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                    </div>
+
+                    <!-- Bloc 5 : RÉSULTAT -->
+                    <button type="button" onclick="selectPipelineStep(4)" class="pipeline-node w-full text-left rounded-xl border-2 border-brand-200 bg-white p-4 transition-all hover:border-brand-500 hover:shadow-md focus:outline-none">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+                            <span class="sm:w-52 shrink-0 font-extrabold text-xs sm:text-sm tracking-wide text-brand-700 uppercase">5. RÉSULTAT</span>
+                            <span class="text-sm sm:text-base font-medium text-slate-800">Réactions des personas (avec sources) + 2 variantes du message</span>
+                        </div>
+                    </button>
+
+                    <!-- Panneau de détail dynamique du flux -->
+                    <div id="pipeline-detail" class="mt-4 p-4 rounded-xl bg-brand-900 text-white text-sm flex items-start gap-3 shadow-inner">
+                        <i data-lucide="info" class="w-5 h-5 text-brand-300 shrink-0 mt-0.5"></i>
+                        <p id="pipeline-detail-text">
+                            <strong>Détail technique :</strong> L'utilisateur saisit son accroche publicitaire dans l'interface web, tandis que les avis clients (Google Sheets) et statistiques d'audience sont déjà indexés.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 3 : ÉTAPE 6 (SCÉNARIO CONCRET & SIMULATEUR INTERACTIF) -->
+    <section id="cas-concret" class="py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+            <!-- Présentation du Cas Jasmin Care -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold uppercase tracking-wider">Étape 6</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Scénario concret d'utilisation : Jasmin Care</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Colonne gauche : Contexte et 4 étapes -->
+                    <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                        <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Étude de cas</span>
+                                <h3 class="text-xl font-bold text-slate-900 mt-1">Marque : Jasmin Care (Crèmes visage)</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+                                140 avis clients en base
+                            </span>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-xs font-semibold text-slate-500 uppercase">Publicité initiale testée :</span>
+                            <p class="text-lg font-bold text-slate-900 mt-1">« -30 % sur la crème visage »</p>
+                        </div>
+
+                        <ol class="space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span>La responsable marketing envoie la publicité à <strong>PersonaLab</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span>Le <strong>RAG</strong> retrouve les <strong>20 avis</strong> les plus proches du produit dans la base.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span>L'<strong>Agent IA</strong> crée 3 personas (<em>étudiante, trentenaire, mère de famille</em>) et simule leurs réactions.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                <span>Il propose <strong>2 variantes</strong> ; la responsable choisit et valide.</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Colonne droite : Exemple de résultat exact du PDF -->
+                    <div class="lg:col-span-6 bg-brand-50/80 p-6 sm:p-8 rounded-2xl border-2 border-brand-200 shadow-sm flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold">
+                                    <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
+                                    Exemple de résultat généré
+                                </span>
+                                <span class="text-xs font-medium text-brand-700">Indice de confiance : Élevé (140 avis)</span>
+                            </div>
+
+                            <!-- Carte Persona Salma -->
+                            <div class="bg-white p-5 rounded-xl border border-brand-100 shadow-sm mb-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-9 h-9 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center text-sm">S</div>
+                                        <div>
+                                            <h4 class="font-bold text-slate-900 text-sm">Persona « Salma, 24 ans »</h4>
+                                            <span class="text-xs text-slate-500">Profil : Étudiante • Budget maîtrisé</span>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+                                        Intention d'achat : moyenne
+                                    </span>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed mt-3">
+                                    Attirée par la réduction de -30 %, mais <strong>méfiante sur l'efficacité et la tolérance</strong> <span class="inline-block bg-brand-100 text-brand-800 text-xs font-semibold px-2 py-0.5 rounded">(14 avis mentionnent « peau sensible »)</span>.
+                                </p>
+                            </div>
+
+                            <!-- Recommandation -->
+                            <div class="bg-white/90 p-4 rounded-xl border border-brand-100 mb-4">
+                                <p class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1">Recommandation de l'Agent IA</p>
+                                <p class="text-sm text-slate-800 font-medium">
+                                    Ajouter <strong>« testé dermatologiquement »</strong> et un avis client rassurant dans le visuel.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Variantes A et B -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="bg-white p-3.5 rounded-xl border border-brand-200">
+                                <span class="text-xs font-bold text-brand-600 block mb-1">Variante A</span>
+                                <p class="text-sm font-semibold text-slate-900">« -30 % sur notre crème testée dermatologiquement »</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-brand-200">
+                                <span class="text-xs font-bold text-brand-600 block mb-1">Variante B</span>
+                                <p class="text-sm font-semibold text-slate-900">« Peau sensible ? -30 % sur notre crème douce »</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULATEUR INTERACTIF MINI-LAB PERSONALAB -->
+            <div id="simulateur" class="scroll-mt-24 pt-4">
+                <div class="bg-white rounded-3xl border-2 border-brand-600/20 shadow-xl overflow-hidden">
+                    <!-- En-tête du simulateur -->
+                    <div class="bg-slate-900 text-white px-6 py-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center">
+                                <i data-lucide="flask-conical" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold">Mini-Lab PersonaLab (Démonstration Interactive)</h3>
+                                <p class="text-xs sm:text-sm text-slate-400">Testez le pipeline RAG + Agent IA + Validation Humaine en direct</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="loadPreset('jasmin')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white transition-colors">
+                                Pré-réglage : Jasmin Care
+                            </button>
+                            <button type="button" onclick="loadPreset('cafe')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+                                Exemple : Café Bio
+                            </button>
+                            <button type="button" onclick="loadPreset('sport')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+                                Exemple : App Fitness
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Corps du simulateur -->
+                    <div class="p-6 sm:p-8 space-y-8">
+                        <!-- Formulaire d'entrée -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                            <div class="lg:col-span-4">
+                                <label for="sim-brand" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Marque & Produit</label>
+                                <input id="sim-brand" type="text" value="Jasmin Care — Crème visage hydratante" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                            </div>
+                            <div class="lg:col-span-5">
+                                <label for="sim-ad" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Publicité à tester</label>
+                                <input id="sim-ad" type="text" value="-30 % sur la crème visage" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                            </div>
+                            <div class="lg:col-span-3">
+                                <button type="button" onclick="runSimulation()" class="w-full inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold py-2.5 px-5 rounded-xl shadow-md shadow-brand-600/20 transition-all">
+                                    <i data-lucide="zap" class="w-4 h-4"></i>
+                                    <span>Lancer la simulation</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Zone de statut / chargement -->
+                        <div id="sim-loader" class="hidden py-8 text-center space-y-3">
+                            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-100 text-brand-600 animate-spin">
+                                <i data-lucide="loader-2" class="w-6 h-6"></i>
+                            </div>
+                            <p id="sim-loader-text" class="text-sm font-semibold text-brand-700">Interrogation de la base vectorielle RAG...</p>
+                        </div>
+
+                        <!-- Résultats du simulateur -->
+                        <div id="sim-results" class="space-y-8">
+                            <!-- Étape RAG : Sources extraites -->
+                            <div class="p-4 rounded-2xl bg-brand-50/70 border border-brand-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="search" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-brand-950">Module RAG : <span id="rag-summary">20 avis pertinents extraits sur 140 avis en base</span></h4>
+                                        <p id="rag-themes" class="text-xs text-brand-800 mt-0.5">Thèmes récurrents détectés : « peau sensible » (14 mentions), « prix attractif » (11 mentions), « composition naturelle » (9 mentions).</p>
+                                    </div>
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold shrink-0">
+                                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                    Confiance : Élevée (> 30 avis)
+                                </span>
+                            </div>
+
+                            <!-- 3 Personas générés -->
+                            <div>
+                                <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4 flex items-center gap-2">
+                                    <i data-lucide="users" class="w-4 h-4 text-brand-600"></i>
+                                    Réactions simulées des 3 Personas
+                                </h4>
+                                <div id="personas-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                                    <!-- Rempli dynamiquement par JS -->
+                                </div>
+                            </div>
+
+                            <!-- Variantes améliorées & Validation Humaine -->
+                            <div class="border-t border-slate-200 pt-6">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                                        <i data-lucide="sparkles" class="w-4 h-4 text-brand-600"></i>
+                                        Variantes proposées par l'Agent IA & Validation Humaine
+                                    </h4>
+                                    <span class="text-xs text-slate-500">Sélectionnez ou modifiez la version finale avant lancement</span>
+                                </div>
+
+                                <div id="variants-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                    <!-- Rempli dynamiquement par JS -->
+                                </div>
+
+                                <!-- Bandeau de confirmation de validation humaine -->
+                                <div id="validation-banner" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-center justify-between gap-4">
+                                    <div class="flex items-center gap-2.5">
+                                        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                                        <span id="validation-text">Version validée par l'humain ! Prête pour un petit test réel.</span>
+                                    </div>
+                                    <button type="button" onclick="copyValidatedAd()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 transition-colors">
+                                        Copier le texte
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 4 : ÉTAPE 7 (CONTRAINTES, RESPONSABILITÉ & À RETENIR) -->
+    <section id="ethique" class="py-12 sm:py-16 bg-slate-100/80 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold uppercase tracking-wider">Étape 7</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Contraintes et responsabilité</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Contrainte technique -->
+                    <div class="step-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                                <i data-lucide="server-crash" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-lg mb-2">Contrainte technique</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                La qualité dépend des données : avec peu d'avis, les personas sont peu fiables.
+                            </p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 text-xs text-blue-900">
+                            <strong>Mesure :</strong> Afficher un <strong>indice de confiance</strong> et demander plus de données sous un minimum (ex. <strong>30 avis</strong>).
+                        </div>
+                    </div>
+
+                    <!-- Contrainte économique -->
+                    <div class="step-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                                <i data-lucide="coins" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-lg mb-2">Contrainte économique</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Collecter et nettoyer les données clients prend du temps au départ pour une petite structure.
+                            </p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100 text-xs text-amber-900">
+                            <strong>Mesure :</strong> Commencer avec les avis d'un <strong>seul produit phare</strong>, puis agrandir progressivement la base.
+                        </div>
+                    </div>
+
+                    <!-- Enjeu éthique -->
+                    <div class="step-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-purple-50 text-brand-600 flex items-center justify-center mb-4">
+                                <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-lg mb-2">Enjeu éthique</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Une simulation n'est pas la réalité : l'IA peut donner une fausse certitude ou refléter des biais, et les avis contiennent des données personnelles.
+                            </p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-brand-50 border border-brand-100 text-xs text-brand-950">
+                            <strong>Mesures :</strong> Résultats présentés comme des <strong>hypothèses</strong> à vérifier par un petit test réel, citation des sources, <strong>anonymisation</strong> des avis et décision finale humaine.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Encadré final : À RETENIR -->
+            <div class="rounded-2xl bg-brand-50 border-l-4 border-brand-600 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-3xl">
+                        <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-brand-700">Synthèse du projet</span>
+                        <h3 class="text-xl font-bold text-slate-900">À retenir</h3>
+                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                            <strong>PersonaLab</strong> combine un <strong>RAG</strong> qui retrouve les vraies données clients et un <strong>agent IA</strong> qui crée des personas, simule leurs réactions et améliore le message, avec <strong>validation humaine</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Mots-clés -->
+                    <div class="shrink-0">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Mots-clés :</span>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-sm">Données</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-sm">Personas</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-sm">Simulation</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-sm">Validation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer class="bg-white border-t border-slate-200 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2 font-semibold text-slate-700">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span>
+                <span>DS — De l'idéation à la conception d'une application intelligente en Marketing Digital</span>
+            </div>
+            <div>
+                <span>PersonaLab • Architecture Agent IA + RAG</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script d'interactivité -->
+    <script>
+        // Initialisation des icônes Lucide
+        lucide.createIcons();
+
+        // 1. Gestion de l'interaction du Schéma de fonctionnement (Étape 5)
+        const pipelineDetails = [
+            "<strong>1. Entrées :</strong> L'utilisateur soumet son texte/visuel publicitaire dans l'interface web, connecté aux avis clients (Google Sheets) et statistiques d'audience de la marque.",
+            "<strong>2. Module de recherche (RAG) :</strong> Conversion de la requête en vecteur et extraction dans la base vectorielle des avis clients les plus proches du produit (ex: Top 20 avis).",
+            "<strong>3. Agent IA (LLM via API) :</strong> Orchestration séquentielle : calibration de 3 personas fidèles aux données, simulation détaillée des freins/attraits, puis rédaction de 2 variantes correctives.",
+            "<strong>4. Validation humaine :</strong> Garde-fou essentiel : l'utilisateur garde le contrôle, lit les justifications sourcées, ajuste si besoin et sélectionne la meilleure variante.",
+            "<strong>5. Résultat :</strong> Livrable structuré comprenant les 3 fiches réactions (avec citations exactes des avis) et les 2 accroches optimisées prêtes à être testées."
+        ];
+
+        function selectPipelineStep(index) {
+            const nodes = document.querySelectorAll('.pipeline-node');
+            nodes.forEach((node, i) => {
+                if (i === index) {
+                    node.classList.remove('border-brand-200', 'bg-white');
+                    node.classList.add('border-brand-600', 'bg-brand-50/60', 'shadow-md');
+                } else {
+                    node.classList.remove('border-brand-600', 'bg-brand-50/60', 'shadow-md');
+                    node.classList.add('border-brand-200', 'bg-white');
+                }
+            });
+            document.getElementById('pipeline-detail-text').innerHTML = pipelineDetails[index];
+        }
+
+        // 2. Données et logique du Simulateur Mini-Lab PersonaLab
+        const presets = {
+            jasmin: {
+                brand: "Jasmin Care — Crème visage hydratante",
+                ad: "-30 % sur la crème visage",
+                ragSummary: "20 avis pertinents extraits sur 140 avis en base",
+                ragThemes: "Thèmes récurrents détectés : « peau sensible » (14 mentions), « prix attractif » (11 mentions), « texture légère » (8 mentions).",
+                personas: [
+                    {
+                        name: "Salma, 24 ans",
+                        role: "Étudiante • Peau réactive",
+                        intent: "Moyenne",
+                        intentColor: "bg-amber-100 text-amber-800",
+                        attracted: "Attirée par la réduction de -30 % adaptée à son budget.",
+                        brake: "Méfiante sur l'efficacité et le risque d'irritation.",
+                        source: "Basé sur 14 avis mentionnant « peau sensible »"
+                    },
+                    {
+                        name: "Inès, 34 ans",
+                        role: "Cadre urbaine • Trentenaire",
+                        intent: "Élevée",
+                        intentColor: "bg-emerald-100 text-emerald-800",
+                        attracted: "Offre promotionnelle claire, idéale pour renouveler sa routine.",
+                        brake: "Veut savoir si la crème convient sous le maquillage.",
+                        source: "Basé sur 6 avis mentionnant « tenue maquillage »"
+                    },
+                    {
+                        name: "Nadia, 45 ans",
+                        role: "Mère de famille • Fidèle",
+                        intent: "Faible à moyenne",
+                        intentColor: "bg-rose-100 text-rose-800",
+                        attracted: "Connait déjà la marque Jasmin Care.",
+                        brake: "Une promo seule fait « déstockage », manque de preuve clinique.",
+                        source: "Basé sur 9 avis mentionnant « confiance dermatologique »"
+                    }
+                ],
+                variants: [
+                    {
+                        label: "Variante A (Rassurance clinique)",
+                        text: "-30 % sur notre crème testée dermatologiquement",
+                        rationale: "Corrige la méfiance sur l'efficacité et la tolérance cutanée."
+                    },
+                    {
+                        label: "Variante B (Ciblage peau sensible)",
+                        text: "Peau sensible ? -30 % sur notre crème douce",
+                        rationale: "Répond directement aux 14 avis clients évoquant la sensibilité."
+                    }
+                ]
+            },
+            cafe: {
+                brand: "Torréfaction Atlas — Café en grains Bio",
+                ad: "Découvrez notre café artisanal livré chez vous",
+                ragSummary: "20 avis pertinents extraits sur 95 avis en base",
+                ragThemes: "Thèmes récurrents détectés : « fraîcheur de torréfaction » (16 mentions), « frais de port » (12 mentions), « goût intense » (10 mentions).",
+                personas: [
+                    {
+                        name: "Yassine, 29 ans",
+                        role: "Télétravailleur • Amateur d'expresso",
+                        intent: "Moyenne",
+                        intentColor: "bg-amber-100 text-amber-800",
+                        attracted: "L'aspect artisanal et la livraison à domicile.",
+                        brake: "Ne sait pas si le café est fraîchement torréfié à la commande.",
+                        source: "Basé sur 16 avis mentionnant « fraîcheur des grains »"
+                    },
+                    {
+                        name: "Claire, 38 ans",
+                        role: "Consultante • Consommatrice Bio",
+                        intent: "Moyenne",
+                        intentColor: "bg-amber-100 text-amber-800",
+                        attracted: "Recherche un café de qualité pour sa machine automatique.",
+                        brake: "Craint des frais de livraison élevés pour un seul paquet.",
+                        source: "Basé sur 12 avis mentionnant « frais de livraison »"
+                    },
+                    {
+                        name: "Marc, 51 ans",
+                        role: "Chef d'entreprise • Acheteur régulier",
+                        intent: "Élevée",
+                        intentColor: "bg-emerald-100 text-emerald-800",
+                        attracted: "Gain de temps grâce à la livraison directe.",
+                        brake: "Souhaite pouvoir choisir l'intensité (corsé ou doux).",
+                        source: "Basé sur 7 avis mentionnant « choix d'intensité »"
+                    }
+                ],
+                variants: [
+                    {
+                        label: "Variante A (Preuve de fraîcheur)",
+                        text: "Torréfié à la commande : votre café bio livré en 48h",
+                        rationale: "Met en avant la fraîcheur citée dans 16 avis clients."
+                    },
+                    {
+                        label: "Variante B (Levée du frein livraison)",
+                        text: "Café artisanal Bio : livraison offerte dès le 1er coffret découverte",
+                        rationale: "Supprime la crainte des frais de port (12 avis)."
+                    }
+                ]
+            },
+            sport: {
+                brand: "PulseFit — Application de coaching maison",
+                ad: "Remettez-vous en forme avec nos programmes vidéo",
+                ragSummary: "20 avis pertinents extraits sur 112 avis en base",
+                ragThemes: "Thèmes récurrents détectés : « séances courtes 15 min » (18 mentions), « sans matériel » (13 mentions), « manque de temps » (11 mentions).",
+                personas: [
+                    {
+                        name: "Lina, 26 ans",
+                        role: "Jeune active • Débutante",
+                        intent: "Faible à moyenne",
+                        intentColor: "bg-rose-100 text-rose-800",
+                        attracted: "S'entraîner depuis chez soi sans salle de sport.",
+                        brake: "Peur de ne pas avoir le matériel ou le niveau requis.",
+                        source: "Basé sur 13 avis mentionnant « sans matériel »"
+                    },
+                    {
+                        name: "Sami, 36 ans",
+                        role: "Papa pressé • Cadre",
+                        intent: "Moyenne",
+                        intentColor: "bg-amber-100 text-amber-800",
+                        attracted: "Le format vidéo pratique.",
+                        brake: "Pense ne pas avoir 1 heure par jour à consacrer au sport.",
+                        source: "Basé sur 18 avis mentionnant « 15 minutes par jour »"
+                    },
+                    {
+                        name: "Meriem, 42 ans",
+                        role: "Enseignante • Régulière",
+                        intent: "Élevée",
+                        intentColor: "bg-emerald-100 text-emerald-800",
+                        attracted: "Suivi structuré par programmes.",
+                        brake: "Veut tester gratuitement avant de s'engager.",
+                        source: "Basé sur 8 avis mentionnant « essai gratuit »"
+                    }
+                ],
+                variants: [
+                    {
+                        label: "Variante A (Gain de temps & accessibilité)",
+                        text: "15 min par jour, sans matériel : reprenez le sport à la maison",
+                        rationale: "Combine les deux arguments majeurs extraits par le RAG."
+                    },
+                    {
+                        label: "Variante B (Réduction du risque)",
+                        text: "Testez 7 jours gratuits : séances vidéo courtes adaptées à votre niveau",
+                        rationale: "Lève le frein de l'engagement et rassure les débutants."
+                    }
+                ]
+            }
+        };
+
+        let currentValidatedText = "";
+
+        function renderSimulationData(data) {
+            document.getElementById('rag-summary').textContent = data.ragSummary;
+            document.getElementById('rag-themes').textContent = data.ragThemes;
+
+            // Rendu des 3 personas
+            const personasGrid = document.getElementById('personas-grid');
+            personasGrid.innerHTML = data.personas.map(p => `
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200/90 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-full bg-brand-600 text-white font-bold flex items-center justify-center text-sm shrink-0">
+                                    ${p.name.charAt(0)}
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-slate-900 text-sm">${p.name}</h5>
+                                    <p class="text-xs text-slate-500">${p.role}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${p.intentColor}">
+                                Intention d'achat : ${p.intent}
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-700">
+                            <li class="flex items-start gap-1.5">
+                                <span class="text-emerald-600 font-bold">+</span>
+                                <span><strong>Attrait :</strong> ${p.attracted}</span>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <span class="text-rose-600 font-bold">−</span>
+                                <span><strong>Frein :</strong> ${p.brake}</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200/80">
+                        <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-700 bg-brand-100/70 px-2.5 py-1 rounded-lg">
+                            <i data-lucide="quote" class="w-3 h-3"></i>
+                            ${p.source}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+
+            // Rendu des 2 variantes avec édition possible et validation humaine
+            const variantsGrid = document.getElementById('variants-grid');
+            variantsGrid.innerHTML = data.variants.map((v, idx) => `
+                <div class="p-5 rounded-2xl border-2 border-brand-200 bg-brand-50/30 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-brand-700">${v.label}</span>
+                            <span class="text-[11px] text-slate-500">Éditable</span>
+                        </div>
+                        <textarea id="variant-input-${idx}" rows="2" class="w-full p-3 rounded-xl border border-brand-200 bg-white text-sm font-bold text-slate-900 focus:ring-2 focus:ring-brand-500 outline-none">${v.text}</textarea>
+                        <p class="text-xs text-slate-600 mt-2"><strong>Pourquoi :</strong> ${v.rationale}</p>
+                    </div>
+                    <button type="button" onclick="validateVariant(${idx})" class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-600 text-brand-700 hover:text-white border border-brand-300 hover:border-brand-600 font-bold text-xs py-2.5 px-4 rounded-xl transition-all">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        <span>Choisir et valider cette version</span>
+                    </button>
+                </div>
+            `).join('');
+
+            document.getElementById('validation-banner').classList.add('hidden');
+            lucide.createIcons();
+        }
+
+        function loadPreset(key) {
+            const data = presets[key];
+            document.getElementById('sim-brand').value = data.brand;
+            document.getElementById('sim-ad').value = data.ad;
+            renderSimulationData(data);
+        }
+
+        function runSimulation() {
+            const brandInput = document.getElementById('sim-brand').value.trim();
+            const adInput = document.getElementById('sim-ad').value.trim();
+
+            if (!adInput) return;
+
+            const loader = document.getElementById('sim-loader');
+            const results = document.getElementById('sim-results');
+            const loaderText = document.getElementById('sim-loader-text');
+
+            results.classList.add('opacity-40', 'pointer-events-none');
+            loader.classList.remove('hidden');
+            loaderText.textContent = "1/2 • Recherche vectorielle (RAG) dans les avis clients...";
+
+            setTimeout(() => {
+                loaderText.textContent = "2/2 • Agent IA : génération des 3 personas et simulation des réactions...";
+            }, 450);
+
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                results.classList.remove('opacity-40', 'pointer-events-none');
+
+                // Si l'utilisateur a gardé l'un des presets, on l'affiche, sinon on génère une simulation dynamique cohérente
+                const lowerAd = adInput.toLowerCase();
+                if (lowerAd.includes('crème') || lowerAd.includes('jasmin')) {
+                    renderSimulationData(presets.jasmin);
+                } else if (lowerAd.includes('café')) {
+                    renderSimulationData(presets.cafe);
+                } else if (lowerAd.includes('forme') || lowerAd.includes('vidéo')) {
+                    renderSimulationData(presets.sport);
+                } else {
+                    const customData = {
+                        brand: brandInput || "Votre marque",
+                        ad: adInput,
+                        ragSummary: "20 avis pertinents extraits sur 85 avis en base",
+                        ragThemes: `Thèmes récurrents détectés pour « ${brandInput || 'ce produit'} » : « rapport qualité/prix » (15 mentions), « preuves concrètes » (12 mentions), « facilité d'utilisation » (9 mentions).`,
+                        personas: [
+                            {
+                                name: "Salma, 24 ans",
+                                role: "Étudiante • Vigilante sur le prix",
+                                intent: "Moyenne",
+                                intentColor: "bg-amber-100 text-amber-800",
+                                attracted: `Intéressée par l'accroche « ${adInput} ».`,
+                                brake: "Manque d'éléments rassurants sur la qualité réelle avant achat.",
+                                source: "Basé sur 12 avis mentionnant « preuves concrètes »"
+                            },
+                            {
+                                name: "Karim, 35 ans",
+                                role: "Actif urbain • Comparateur",
+                                intent: "Moyenne",
+                                intentColor: "bg-amber-100 text-amber-800",
+                                attracted: "Message direct et compréhensible rapidement.",
+                                brake: "Souhaite savoir ce qui différencie l'offre de la concurrence.",
+                                source: "Basé sur 15 avis mentionnant « rapport qualité/prix »"
+                            },
+                            {
+                                name: "Sophie, 44 ans",
+                                role: "Mère de famille • Pragmatique",
+                                intent: "Élevée",
+                                intentColor: "bg-emerald-100 text-emerald-800",
+                                attracted: "Répond à un besoin concret du quotidien.",
+                                brake: "Apprécierait un retour d'expérience client ou une garantie.",
+                                source: "Basé sur 9 avis mentionnant « satisfaction client »"
+                            }
+                        ],
+                        variants: [
+                            {
+                                label: "Variante A (Preuve sociale & confiance)",
+                                text: `${adInput} — Approuvé par nos clients (4,8/5)`,
+                                rationale: "Ajoute une preuve sociale pour lever le doute sur la qualité."
+                            },
+                            {
+                                label: "Variante B (Bénéfice client immédiat)",
+                                text: `${adInput} : testé, efficace et sans engagement`,
+                                rationale: "Rassure les profils hésitants détectés dans les avis."
+                            }
+                        ]
+                    };
+                    renderSimulationData(customData);
+                }
+            }, 900);
+        }
+
+        function validateVariant(idx) {
+            const textVal = document.getElementById(`variant-input-${idx}`).value;
+            currentValidatedText = textVal;
+            const banner = document.getElementById('validation-banner');
+            document.getElementById('validation-text').innerHTML = `<strong>Validation humaine enregistrée :</strong> « ${textVal} » (prête pour un test réel contrôlé).`;
+            banner.classList.remove('hidden');
+        }
+
+        function copyValidatedAd() {
+            if (!currentValidatedText) return;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = currentValidatedText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const bannerText = document.getElementById('validation-text');
+            bannerText.innerHTML = `<strong>Copié dans le presse-papiers !</strong> « ${currentValidatedText} »`;
+        }
+
+        // Initialisation par défaut avec le cas Jasmin Care au chargement
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSimulationData(presets.jasmin);
+        });
+    </script>
+</body>
+</html>
